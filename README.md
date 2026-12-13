@@ -32,11 +32,13 @@ Backend REST API for the **Content Publishing Workflow System**, built with **Ja
 
 ## Configuration
 
-Sensitive configuration is read from environment variables in `Content-Publishing-Workflow-API/src/main/resources/application.properties`:
+Sensitive configuration is read from environment variables (or an optional gitignored `.env` file in `Content-Publishing-Workflow-API/`) in `Content-Publishing-Workflow-API/src/main/resources/application.properties`:
 
 - `MONGODB_URI` (required): MongoDB connection string (e.g., MongoDB Atlas URI or local MongoDB URI)
 - `JWT_SECRET` (required): Signing secret (minimum 16 characters; 32+ characters recommended)
 - `PORT` (optional, default `8080`): HTTP server port
+
+For local development without exporting shell variables each time, copy `.env.example` to `.env` inside `Content-Publishing-Workflow-API/` (`.env` is gitignored and never committed).
 
 ## Build, Test, and Run (PowerShell)
 
