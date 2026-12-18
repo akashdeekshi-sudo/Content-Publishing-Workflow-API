@@ -2,13 +2,13 @@ Content Publishing Workflow System (FSD-28)
 
 A modern, role-based editorial dashboard for managing the complete content publishing lifecycle. Built with React 19, Vite, React Router, Axios, and Lucide React, integrated with a secure Spring Boot REST API and MongoDB Atlas.
 
-Project Links
-Resource	Link
+🔗 Project Links
+Resource	URL
 Live Frontend (Vercel)	https://content-publishing-workflow-frontend.vercel.app
 Live Backend API (Render)	https://content-publishing-workflow-api.onrender.com
-Frontend Repository	https://github.com/akashdeekshi-sudo/Content-Publishing-Workflow-Frontend
-Backend Repository	https://github.com/akashdeekshi-sudo/Content-Publishing-Workflow-API
-Technology Stack
+Frontend Repository	GitHub - Frontend
+Backend Repository	GitHub - Backend
+🛠️ Technology Stack
 Frontend
 React 19
 Vite
@@ -24,78 +24,111 @@ BCrypt Password Hashing
 Spring Data MongoDB
 Database & Deployment
 MongoDB Atlas
-Vercel – Frontend Deployment
-Render – Backend Deployment
-Application Overview
+Vercel – Frontend Hosting
+Render – Backend Hosting
+📌 Application Overview
 
-The system provides two role-based interfaces:
+The Content Publishing Workflow System is a full-stack application that provides a structured editorial workflow with role-based access control.
 
-AUTHOR
+The application supports two user roles:
+
+1. AUTHOR
+
+Authors can:
 
 Register and log in securely.
-Create and manage content drafts.
-View personal content submissions.
-Edit draft content.
+Create new content drafts.
+View their own content.
+Edit content while it is in DRAFT status.
 Submit content for editorial review.
+Track the status of their submissions.
+2. EDITOR
 
-EDITOR
+Editors can:
 
-Access the editorial dashboard.
+Log in to the editorial dashboard.
 View all submitted content.
 Review submitted content.
 Publish approved content.
-Reject content with a reason.
-Content Publishing Workflow
-text
-AUTHOR
-   |
-   v
-Create Content
-   |
-   v
-DRAFT
-   |
-   v
-Submit for Review
-   |
-   v
-SUBMITTED
-   |
-   +-------------------+
-   |                   |
-   v                   v
-EDITOR              EDITOR
-   |                   |
-   v                   v
-PUBLISHED           REJECTED
+Reject content with a specified reason.
+🔄 Content Publishing Workflow
 
-Backend Integration
+The application follows a structured content lifecycle:
+
+text
+                    AUTHOR
+                       |
+                       v
+                Create Content
+                       |
+                       v
+                     DRAFT
+                       |
+                       v
+               Submit for Review
+                       |
+                       v
+                   SUBMITTED
+                       |
+                +------+------+
+                |             |
+                v             v
+              EDITOR        EDITOR
+                |             |
+                v             v
+             PUBLISHED     REJECTED
+
+Content Status Transitions
+Current Status	Action	Next Status
+DRAFT	Author creates content	DRAFT
+DRAFT	Author submits content	SUBMITTED
+SUBMITTED	Editor publishes content	PUBLISHED
+SUBMITTED	Editor rejects content	REJECTED
+🔐 Backend Integration
 
 The frontend communicates with the Spring Boot backend through REST APIs using Axios.
 
-The backend handles:
+The backend is responsible for:
 
-JWT authentication and authorization.
+JWT-based authentication and authorization.
 Role-based access control (AUTHOR and EDITOR).
+Secure password storage using BCrypt.
 Content creation and management.
 Editorial review and publishing.
 Content lifecycle validation.
 MongoDB data persistence.
 
-Backend API URL:
+Production Backend URL:
 
 https://content-publishing-workflow-api.onrender.com
 
-For complete backend documentation, API endpoints, authentication details, configuration, and local setup instructions, visit:
+Backend API Documentation
 
-Content Publishing Workflow API – Backend Repository
+For detailed information about API endpoints, authentication, configuration, environment variables, and local setup, refer to the backend repository:
 
-Deployment
-Frontend is deployed on Vercel.
-Backend REST API is deployed on Render.
-MongoDB Atlas provides cloud database storage.
-Repositories
-Frontend: https://github.com/akashdeekshi-sudo/Content-Publishing-Workflow-Frontend
-Backend: https://github.com/akashdeekshi-sudo/Content-Publishing-Workflow-API
+Content Publishing Workflow API – GitHub Repository
 
-Content Publishing Workflow System (FSD-28) – A full-stack, role-based editorial management platform designed to streamline content creation, review, and publishing.
+🚀 Deployment
+
+The application is deployed using the following services:
+
+Component	Platform
+Frontend	Vercel
+Backend REST API	Render
+Database	MongoDB Atlas
+
+The frontend communicates with the deployed backend API to provide a complete full-stack application experience.
+
+📂 Project Repositories
+Project	GitHub Repository
+Frontend	Content Publishing Workflow Frontend
+Backend	Content Publishing Workflow API
+👨‍💻 Author
+
+Akash G
+
+Project: Content Publishing Workflow System (FSD-28)
+
+Content Publishing Workflow System
+
+A secure, role-based editorial management platform designed to streamline content creation, review, and publishing.
